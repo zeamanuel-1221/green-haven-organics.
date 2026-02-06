@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Haven Organics | Fresh & Sustainable</title>
+    <style>
+        :root { --green: #849673; --beige: #f4f1ea; --brown: #5d4037; --white: #ffffff; --tg: #0088cc; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background: var(--beige); color: var(--brown); scroll-behavior: smooth; }
+        
+        /* NAVIGATION */
+        nav { display: flex; justify-content: space-between; padding: 1rem 8%; background: var(--white); position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .nav-links button { background: none; border: none; font-weight: 700; cursor: pointer; margin-left: 20px; color: var(--brown); }
+        .nav-links button:hover { color: var(--green); }
+
+        /* SECTION CONTROL */
+        section { display: none; padding: 120px 8% 60px 8%; min-height: 100vh; animation: fadeIn 0.5s ease; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* HOME: HERO & WHY ORGANIC */
+        .hero { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; margin-bottom: 60px; }
+        .hero-text { flex: 1; min-width: 300px; }
+        .hero-img { flex: 1; min-width: 300px; height: 400px; background: url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=800') center/cover; border-radius: 40px; border: 10px solid white; }
+        .icon-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center; margin-top: 50px; }
+
+        /* ABOUT: MISSION & FARMS */
+        .farm-grid { display: flex; justify-content: space-around; gap: 20px; flex-wrap: wrap; margin-top: 30px; }
+        .farm-icon { background: white; padding: 20px; border-radius: 50%; width: 130px; height: 130px; display: flex; align-items: center; justify-content: center; font-weight: bold; text-align: center; border: 3px solid var(--green); }
+
+        /* PRODUCTS & CATEGORIES */
+        .cat-bar { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .cat-btn { padding: 8px 20px; border-radius: 20px; border: 1px solid var(--green); background: white; cursor: pointer; font-size: 0.8rem; }
+        .market-container { display: grid; grid-template-columns: 1fr 320px; gap: 30px; }
+        .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .card { background: white; border-radius: 25px; overflow: hidden; position: relative; border: 1px solid #eee; }
+        .card img { width: 100%; height: 180px; object-fit: cover; }
+        .card-body { padding: 20px; }
+        .badge { position: absolute; top: 15px; right: 15px; padding: 5px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: 800; }
+        .out { background: #fee; color: #c33; }
+        .wish { background: #e3f2fd; color: #1976d2; }
+
+        /* LEDGER TABLE */
+        .ledger-box { background: white; padding: 25px; border-radius: 25px; margin-top: 40px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .ledger-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .ledger-table th, .ledger-table td { padding: 12px; border-bottom: 1px solid #f0f0f0; text-align: left; font-size: 0.9rem; }
+
+        /* TESTIMONIALS & LIFESTYLE */
+        .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .test-card { background: white; padding: 30px; border-radius: 25px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .lifestyle-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 40px; }
+        .lifestyle-imgs img { width: 100%; border-radius: 20px; }
+
+        /* CONTACT & SIDEBAR */
+        .sidebar { background: white; padding: 30px; border-radius: 25px; height: fit-content; position: sticky; top: 110px; }
+        .btn { background: var(--green); color: white; border: none; padding: 15px; width: 100%; border-radius: 12px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); align-items: center; justify-content: center; z-index: 2000; }
+        .m-content { background: white; padding: 40px; border-radius: 30px; width: 400px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div style="font-weight:900; color:var(--green); font-size:1.5rem">GREEN HAVEN</div>
+    <div class="nav-links">
+        <button onclick="pg('h')">Home</button>
+        <button onclick="pg('a')">About Us</button>
+        <button onclick="pg('p')">Products</button>
+        <button onclick="pg('t')">Testimonials</button>
+        <button onclick="pg('c')">Contact</button>
+    </div>
+</nav>
+
+<section id="h" class="active">
+    <div class="hero">
+        <div class="hero-text">
+            <h1 style="font-size:3.5rem; line-height:1.1">Fresh Nature <br><span style="color:var(--green)">Delivered to You.</span></h1>
+            <p style="margin:20px 0; font-size:1.1rem; color:#666">Partners with local farms for pesticide-free goodness.</p>
+            <button class="btn" style="width:auto; padding:15px 40px" onclick="pg('p')">Shop Now</button>
+        </div>
+        <div class="hero-img"></div>
+    </div>
+    <div class="icon-section">
+        <div><p style="font-size:3rem">🌿</p><h3>Why Organic?</h3><p>Healthier soil, better nutrients.</p></div>
+        <div><p style="font-size:3rem">🚜</p><h3>Farm Direct</h3><p>Reduced middleman costs.</p></div>
+        <div><p style="font-size:3rem">♻️</p><h3>Eco-Packaging</h3><p>100% compostable materials.</p></div>
+    </div>
+</section>
+
+<section id="a">
+    <h2 style="font-size:2.5rem; color:var(--brown)">Our Mission</h2>
+    <p style="margin:20px 0; max-width:800px; line-height:1.8">We started Green Haven to promote sustainable agriculture. Our sustainability promise ensures that 100% of our packaging is biodegradable.</p>
+    <div style="background:white; padding:40px; border-radius:30px; margin:40px 0">
+        <h3 style="text-align:center; margin-bottom:30px">Partner Farm Showcase</h3>
+        <div class="farm-grid">
+            <div class="farm-icon">Valley<br>Organic</div>
+            <div class="farm-icon">Pure<br>Highlands</div>
+            <div class="farm-icon">Eco<br>Harvest</div>
+            <div class="farm-icon">Sululta<br>Greens</div>
+        </div>
+    </div>
+</section>
+
+<section id="p">
+    <div class="market-container">
+        <div>
+            <div class="cat-bar">
+                <button class="cat-btn">Fruits</button>
+                <button class="cat-btn">Vegetables</button>
+                <button class="cat-btn">Pantry</button>
+                <button class="cat-btn">Baked Goods</button>
+            </div>
+            <div class="prod-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=300">
+                    <div class="card-body">
+                        <h3>Sweet Mangoes</h3>
+                        <p style="font-size:0.8rem; color:#777; margin-bottom:15px">Arba Minch premium organic.</p>
+                        <button class="btn" onclick="openM('Mangoes')">85 ETB / kg</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <span class="badge out">OUT OF STOCK</span>
+                    <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=300">
+                    <div class="card-body">
+                        <h3>Organic Kale</h3>
+                        <p style="font-size:0.8rem; color:#777; margin-bottom:15px">Highland fresh greens.</p>
+                        <button class="btn" style="background:#888" disabled>Add to Wishlist</button>
+                    </div>
+                </div>
+            </div>
+            <div class="ledger-box">
+                <h3>Live Transaction Ledger (Paid)</h3>
+                <table class="ledger-table">
+                    <tr><th>Name</th><th>Item</th><th>Period</th><th>Status</th></tr>
+                    <tr><td><b>Abebe K.</b></td><td>5kg Mango</td><td>Today</td><td>✅ Paid</td></tr>
+                    <tr><td><b>Selamawit T.</b></td><td>Mixed Box</td><td>Yesterday</td><td>✅ Paid</td></tr>
+                    <tr><td><b>Dawit M.</b></td><td>3kg Avocado</td><td>This Week</td><td>✅ Paid</td></tr>
+                </table>
+            </div>
+        </div>
+        <aside class="sidebar">
+            <h3 style="color:var(--green)">Payment Details</h3>
+            <div style="background:var(--beige); padding:15px; border-radius:12px; margin:15px 0">
+                <small>Telebirr Account</small>
+                <p><b>0913979690</b></p>
+            </div>
+            <div style="background:var(--beige); padding:15px; border-radius:12px">
+                <small>CBE Bank</small>
+                <p><b>1000XXXXXXXX</b></p>
+            </div>
+            <p style="font-size:0.75rem; margin-top:20px; color:#999">Pay first, then use any Reference ID to verify your order.</p>
+            <hr style="margin:20px 0">
+            <a href="https://t.me/outclass2008" style="text-decoration:none; color:var(--tg); font-weight:bold">Telegram: @outclass2008</a>
+        </aside>
+    </div>
+</section>
+
+<section id="t">
+    <h2 style="text-align:center; margin-bottom:40px">What Customers Say</h2>
+    <div class="test-grid">
+        <div class="test-card">
+            <img src="https://i.pravatar.cc/100?u=1" style="border-radius:50%; margin-bottom:15px">
+            <p>"The best quality organic produce in Addis Ababa."</p>
+            <br><b>- Michael D.</b>
+        </div>
+        <div class="test-card">
+            <img src="https://i.pravatar.cc/100?u=2" style="border-radius:50%; margin-bottom:15px">
+            <p>"Fast delivery and 100% sustainable packaging."</p>
+            <br><b>- Sara L.</b>
+        </div>
+    </div>
+    <div class="lifestyle-imgs">
+        <div><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=500"><p style="text-align:center">Before: Farm Harvest</p></div>
+        <div><img src="https://images.unsplash.com/photo-1516594798947-e65505dbb29d?w=500"><p style="text-align:center">After: Fresh Delivery</p></div>
+    </div>
+</section>
+
+<section id="c">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:50px">
+        <div>
+            <h2>Contact Us</h2>
+            <p>Bole, Addis Ababa | 0913979690</p>
+            <form style="margin-top:20px">
+                <input type="text" placeholder="Name" style="width:100%; padding:12px; margin-bottom:15px; border-radius:10px; border:1px solid #ddd">
+                <textarea placeholder="Delivery Inquiries" style="width:100%; padding:12px; height:100px; border-radius:10px; border:1px solid #ddd"></textarea>
+                <button type="button" class="btn">Send Message</button>
+            </form>
+            <div style="margin-top:20px">
+                <p>Social: <a href="https://t.me/outclass2008" style="color:var(--tg)">@outclass2008</a></p>
+            </div>
+        </div>
+        <div>
+            <h2>Delivery Radius</h2>
+            <div style="height:250px; background:#ddd; border-radius:20px; display:flex; align-items:center; justify-content:center; border:5px solid white">
+                [15km Radius Map - Addis Ababa]
+            </div>
+            <p style="margin-top:15px; font-size:0.9rem">We deliver within all sub-cities of Addis Ababa.</p>
+        </div>
+    </div>
+</section>
+
+<div id="modal" class="modal">
+    <div class="m-content">
+        <h2>Verify Payment</h2>
+        <p>Item: <b id="mItem"></b></p>
+        <input type="text" id="ref" placeholder="Transaction ID (Any Number)" style="width:100%; padding:15px; margin:20px 0; border:1px solid #eee; border-radius:12px">
+        <button class="btn" onclick="done()">Complete Order</button>
+        <p onclick="document.getElementById('modal').style.display='none'" style="margin-top:15px; cursor:pointer; color:grey">Cancel</p>
+    </div>
+</div>
+
+<script>
+    function pg(id) {
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+    function openM(it) {
+        document.getElementById('mItem').innerText = it;
+        document.getElementById('modal').style.display = 'flex';
+    }
+    function done() {
+        if(!document.getElementById('ref').value) return alert("Enter ID");
+        alert("Success! Your transaction is verified.");
+        location.reload();
+    }
+</script>
+
+</body>
+</html>
